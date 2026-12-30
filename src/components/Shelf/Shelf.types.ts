@@ -1,4 +1,4 @@
-import type { Game } from "../../App";
+import type { Game } from "../../types/Game.types";
 
 export interface ShelfTypes {
   games: Game[];

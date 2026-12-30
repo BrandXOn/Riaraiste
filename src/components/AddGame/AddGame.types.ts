@@ -1,7 +1,5 @@
-import type { Game } from "../../App";
-
-export type AddGameType = Omit<Game, "id">;
+import type { Game } from "../../types/Game.types";
 
 export interface AddGameProps {
-  addGame: (game: AddGameType) => void;
+  addGame: (game: Game) => void;
 }
