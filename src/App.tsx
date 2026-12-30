@@ -1,12 +1,14 @@
 import { AddGame } from "./components/AddGame/AddGame";
 import { GameCard } from "./components/GameCard/GameCard";
 import { useState } from "react";
+import { Shelf } from "./components/Shelf/Shelf";
 
 export interface Game {
   id?: string;
   name: string;
   rating: number;
   review: string;
+  isPlaystation?: boolean;
 }
 
 const game1: Game = {
@@ -21,6 +23,7 @@ const game2: Game = {
   name: "The Last of Us",
   rating: 10,
   review: "Phenomenal",
+  isPlaystation: true,
 };
 
 const game3: Game = {
@@ -42,19 +45,12 @@ function App() {
   return (
     <>
       <main className="min-h-screen bg-zinc-950 text-zinc-100 p-8">
-        <div>
-          <h1>Games List</h1>
-        </div>
-        <AddGame addGame={addAGame} />
-        <div className="grid grid-cols-2 gap-2">
-          {listOfGames.map((el) => (
-            <GameCard
-              key={el.id}
-              name={el.name}
-              rating={el.rating}
-              review={el.review}
-            />
-          ))}
+        <div className="mx-auto max-w-6xl">
+          <div>
+            <h1>Games List</h1>
+          </div>
+          <AddGame addGame={addAGame} />
+          <Shelf games={listOfGames} />
         </div>
       </main>
     </>
