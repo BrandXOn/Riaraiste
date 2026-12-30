@@ -3,7 +3,9 @@ import lastofus from "../../assets/tlou.webp";
 
 function GameCard({ name, rating, review }: GameCardType) {
   return (
-    <div className="flex flex-row gap-4 border-2 border-red-200 rounded-2xl">
+    <div
+      className={`border-y-12 border-blue-600 flex flex-col items-center justify-center py-3 w-52 h-full bg-red-900 rounded-sm`}
+    >
       <img src={lastofus} width={100} height={100} alt="Last of Us" />
       <div className="flex flex-col">
         <div>{name}</div>
