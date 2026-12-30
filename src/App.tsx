@@ -1,44 +1,60 @@
 import "./App.css";
+import { AddGame } from "./components/AddGame/AddGame";
+import { GameCard } from "./components/GameCard/GameCard";
+import { useState } from "react";
 
-interface Game {
-  id: number;
+export interface Game {
+  id?: string;
   name: string;
   rating: number;
   review: string;
 }
 
 const game1: Game = {
-  id: 1,
+  id: self.crypto.randomUUID(),
   name: "Witcher 3",
   rating: 10,
   review: "Amazing",
 };
 
 const game2: Game = {
-  id: 2,
+  id: self.crypto.randomUUID(),
   name: "The Last of Us",
   rating: 10,
   review: "Phenomenal",
 };
 
 const game3: Game = {
-  id: 3,
+  id: self.crypto.randomUUID(),
   name: "007 First Light",
   rating: 4,
   review: "Meh",
 };
 
 function App() {
-  let arrayOfGames: Game[] = [game1, game2, game3];
+  const [listOfGames, setListOfGames] = useState<Game[]>([game1, game2, game3]);
+
+  const addAGame = ({ name, rating, review }: Game) => {
+    setListOfGames((prev) => [
+      ...prev,
+      { id: self.crypto.randomUUID(), name, rating, review },
+    ]);
+  };
   return (
     <>
       <section id="center">
         <div>
           <h1>Games List</h1>
         </div>
+        <AddGame addGame={addAGame} />
         <div>
-          {arrayOfGames.map((el) => (
-            <div key={el.id}>{`${el.name} - ${el.rating} - ${el.review}`}</div>
+          {listOfGames.map((el) => (
+            <GameCard
+              key={el.id}
+              name={el.name}
+              rating={el.rating}
+              review={el.review}
+            />
           ))}
         </div>
       </section>
