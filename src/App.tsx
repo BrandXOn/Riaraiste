@@ -1,4 +1,3 @@
-import "./App.css";
 import { AddGame } from "./components/AddGame/AddGame";
 import { GameCard } from "./components/GameCard/GameCard";
 import { useState } from "react";
@@ -42,7 +41,7 @@ function App() {
   };
   return (
     <>
-      <section id="center">
+      <main className="min-h-screen bg-zinc-950 text-zinc-100 p-8">
         <div>
           <h1>Games List</h1>
         </div>
@@ -57,7 +56,7 @@ function App() {
             />
           ))}
         </div>
-      </section>
+      </main>
     </>
   );
 }
