@@ -46,7 +46,7 @@ function App() {
           <h1>Games List</h1>
         </div>
         <AddGame addGame={addAGame} />
-        <div>
+        <div className="grid grid-cols-2 gap-2">
           {listOfGames.map((el) => (
             <GameCard
               key={el.id}
