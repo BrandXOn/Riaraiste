@@ -1,26 +1,33 @@
 import type { GameSpineType } from "./GameSpine.types";
-import { useState } from "react";
+import tlou2 from "../../assets/TLOU2BoxArt.avif";
 
 function GameSpine({
   gameName,
   id,
+  gameCard,
   rating,
   isPlaystationTheme,
   openCard,
 }: GameSpineType) {
-  const [isGameCard, setGameCard] = useState<boolean>(false);
-  const displayGameCard = (id: string) => {
-    setGameCard(!isGameCard);
-    openCard(id);
-  };
   return (
     <div
-      onMouseEnter={() => displayGameCard(id)}
-      className={`border-y-12 ${isPlaystationTheme ? "border-blue-600" : "border-gray-400"} flex flex-col items-center justify-center py-3 h-full bg-red-900 rounded-sm transition=[width] duration-200 ${isGameCard ? "w-48" : "w-12"}`}
+      onMouseEnter={() => openCard(id)}
+      className={`relative border-y-12 ${true ? "border-blue-600" : "border-gray-400"} flex flex-col items-center justify-center py-3 h-full bg-red-900 rounded-sm transition-[width] duration-600 ${gameCard ? "w-56 border-r-12 pr-3" : "w-12"}`}
     >
-      <span className="[writing-mode:vertical-rl] rotate-180 font-medium text-2xl bg-red-900">
-        {gameName}
-      </span>
+      {!gameCard ? (
+        <>
+          <span
+            className={`transition duration-600 [writing-mode:vertical-rl] rotate-180 font-medium text-xl`}
+          >
+            {gameName}
+          </span>
+          <span className="absolute bottom-3 border w-6 bg-red-500 rounded-4xl text-center">
+            {rating}
+          </span>
+        </>
+      ) : (
+        <img className="absolute inset-0 h-full w-56" src={tlou2}></img>
+      )}
     </div>
   );
 }

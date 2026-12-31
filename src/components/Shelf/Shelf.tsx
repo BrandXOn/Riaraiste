@@ -2,7 +2,6 @@ import { GameSpine } from "../GameSpine/GameSpine";
 import type { ShelfTypes } from "./Shelf.types";
 import type { Game } from "../../types/Game.types";
 import { useState } from "react";
-import { GameCard } from "../GameCard/GameCard";
 
 function Shelf({ games }: ShelfTypes) {
   const [openGame, setOpenGame] = useState<Game | null>(null);
@@ -24,6 +23,7 @@ function Shelf({ games }: ShelfTypes) {
             gameName={el.name}
             key={el.id}
             id={el.id}
+            gameCard={el.id === openGame?.id}
             isPlaystationTheme={el.isPlaystation || false}
             rating={el.rating}
             openCard={onOpen}
