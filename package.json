@@ -26,5 +26,21 @@
     "globals": "^17.15.0",
     "typescript": "^7.1.2",
     "vite": "^8.4.5"
-  }
+  },
+  "description": "This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.",
+  "main": "eslint.config.js",
+  "directories": {
+    "doc": "docs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/BrandXOn/riaraiste.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/BrandXOn/riaraiste/issues"
+  },
+  "homepage": "https://github.com/BrandXOn/riaraiste#readme"
 }

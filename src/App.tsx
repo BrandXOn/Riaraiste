@@ -9,6 +9,17 @@ function App() {
   const addAGame = ({ id, name, rating, review }: Game) => {
     setListOfGames((prev) => [...prev, { id, name, rating, review }]);
   };
+
+  async function getData() {
+    const url = "http://localhost:3000/";
+    try {
+      const response = await fetch(url);
+      if (!response.ok) return;
+      console.log(response);
+    } catch (err) {
+      console.log(err);
+    }
+  }
   return (
     <>
       <main className="min-h-screen bg-zinc-950 text-zinc-100 p-8">
@@ -18,6 +29,7 @@ function App() {
           </div>
           <AddGame addGame={addAGame} />
           <Shelf games={listOfGames} />
+          <button onClick={() => getData()}>Press</button>
         </div>
       </main>
     </>
