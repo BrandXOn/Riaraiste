@@ -37,7 +37,11 @@ function AddGame({ addGame }: AddGameProps) {
     const isValid = validateDetails();
     if (isValid) {
       let convertedRating = Number(gameDetails.rating);
-      addGame({ ...gameDetails, rating: convertedRating });
+      addGame({
+        ...gameDetails,
+        rating: convertedRating,
+        id: self.crypto.randomUUID(),
+      });
       clearForm();
     } else {
       alert("There are invalid inputs in the form");
