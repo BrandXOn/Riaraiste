@@ -26,7 +26,7 @@ app.get("/", cors(corsOptions), async (req: Request, res: Response) => {
       "Client-ID": process.env.CLIENT_ID,
       Authorization: `Bearer ${data.access_token}`,
     },
-    body: 'fields name; search "witcher"; limit 5;',
+    body: `fields name; search "${req.query.search}"; limit 5;`,
   });
   const returnedGames = await returnGames.json();
   res.send(returnedGames);
