@@ -12,7 +12,7 @@ function GameSpine({
   return (
     <div
       onMouseEnter={() => openCard(id)}
-      className={`relative border-y-12 ${true ? "border-blue-600" : "border-gray-400"} flex flex-col items-center justify-center py-3 h-full bg-red-900 rounded-sm transition-[width] duration-600 ${gameCard ? "w-56 border-r-12 pr-3" : "w-12"}`}
+      className={`relative border-y-12 ${isPlaystationTheme ? "border-blue-600" : "border-gray-400"} flex flex-col items-center justify-center py-3 h-full bg-red-900 rounded-sm transition-[width] duration-600 ${gameCard ? "w-56 border-r-12 pr-3" : "w-12"}`}
     >
       {!gameCard ? (
         <>

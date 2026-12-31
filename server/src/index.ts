@@ -16,7 +16,6 @@ app.get("/", cors(corsOptions), async (req: Request, res: Response) => {
     },
   );
   if (!response.ok) {
-    console.log(response.status);
     return;
   }
   const data = await response.json();

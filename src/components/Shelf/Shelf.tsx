@@ -9,7 +9,6 @@ function Shelf({ games }: ShelfTypes) {
   const onOpen = (id: string) => {
     const openGameTemp = games.find((game) => game.id === id);
     if (openGameTemp) setOpenGame(openGameTemp);
-    console.log(openGameTemp?.name);
   };
 
   return (
