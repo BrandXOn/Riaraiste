@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 
 // Debounce function to delay the api calls
 // prevents the calling of the api excessively
-export function useDebounce(value: string, delay = 400) {
+export function useDebounce(value: string, delay = 200) {
   const [debouncedValue, setDebounced] = useState(value);
 
   useEffect(() => {

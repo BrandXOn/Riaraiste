@@ -1,27 +1,59 @@
 import type { TaskbarTypes } from "./Taskbar.types";
+import { useState } from "react";
 
 function Taskbar({ listOfGames, searchForGame }: TaskbarTypes) {
+  const [listBlur, setListBlur] = useState<boolean>(true);
   return (
     <div className="flex flex-row items-center px-6 justify-between w-full h-21 border-b border-zinc-700 bg-black">
       <div className="text-white font-stretch-125% font-bold text-4xl">
         Riaráiste
       </div>
-      <div className="w-[40%]">
+      <div
+        onBlur={(el) => {
+          if (el.currentTarget.contains(el.relatedTarget)) {
+            // Not triggered when swapping focus between children
+            console.log("focus left parent");
+          } else {
+            setListBlur(true);
+          }
+        }}
+        className="relative w-[40%]"
+      >
         <input
-          className="relative flex flex-row px-3 outline-0 bg-neutral-900 border-2 border-zinc-700 w-full h-10 rounded-lg text-gray-400 font-semibold"
+          className="flex flex-row px-3 outline-0 bg-neutral-900 border-2 border-zinc-700 w-full h-10 rounded-lg text-gray-400 font-semibold"
           type="search"
           placeholder="Search for a Game"
           autoComplete="off"
           onChange={(el) => searchForGame(el.target.value)}
+          onFocus={() => setListBlur(false)}
         />
-        {listOfGames.length > 0 && (
+        {!listBlur && listOfGames.length > 0 && (
           <div>
-            <div className="h-64 absolute flex flex-col">
+            <div className="mt-2 border-3 w-full rounded-lg border-zinc-700 absolute flex flex-col">
               {listOfGames.map((el) => {
+                let coverArt = el.cover;
                 return (
-                  <div key={el.id} className="text-white">
+                  <a
+                    href="https://example.com"
+                    key={el.id}
+                    className="flex flex-row border-0 justify-between rounded-lg text-white items-center h-18 border-b-3 last:border-b-0 rounded-b-none last:rounded-b-lg border-zinc-700 bg-black focus:bg-zinc-700 outline-none"
+                    tabIndex={0}
+                  >
+                    {coverArt && (
+                      <img
+                        className="object-cover h-14 aspect-4/4 border border-red-400 ml-4"
+                        src={`https://images.igdb.com/igdb/image/upload/t_cover_small/${coverArt.image_id}.jpg`}
+                      />
+                    )}
                     {el.name}
-                  </div>
+                    <div>
+                      {el.first_release_date
+                        ? new Date(
+                            el.first_release_date * 1000,
+                          ).getUTCFullYear()
+                        : "N/A"}
+                    </div>
+                  </a>
                 );
               })}
             </div>
