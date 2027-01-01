@@ -5,3 +5,8 @@ export interface Game {
   review: string;
   isPlaystation?: boolean;
 }
+
+export interface GameListItem {
+  id: number;
+  name: string;
+}

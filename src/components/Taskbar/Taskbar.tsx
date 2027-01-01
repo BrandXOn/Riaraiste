@@ -1,5 +1,4 @@
-import { useState } from "react";
-import type { ListOfGamesType, TaskbarTypes } from "./Taskbar.types";
+import type { TaskbarTypes } from "./Taskbar.types";
 
 function Taskbar({ listOfGames, searchForGame }: TaskbarTypes) {
   return (
@@ -9,7 +8,7 @@ function Taskbar({ listOfGames, searchForGame }: TaskbarTypes) {
       </div>
       <div className="w-[40%]">
         <input
-          className="flex flex-row px-3 outline-0 bg-neutral-900 border-2 border-zinc-700 w-full h-10 rounded-lg text-gray-400 font-semibold"
+          className="relative flex flex-row px-3 outline-0 bg-neutral-900 border-2 border-zinc-700 w-full h-10 rounded-lg text-gray-400 font-semibold"
           type="search"
           placeholder="Search for a Game"
           autoComplete="off"
@@ -17,9 +16,15 @@ function Taskbar({ listOfGames, searchForGame }: TaskbarTypes) {
         />
         {listOfGames.length > 0 && (
           <div>
-            {listOfGames.map((el) => {
-              return <div className="text-white">{el.name}</div>;
-            })}
+            <div className="h-64 absolute flex flex-col">
+              {listOfGames.map((el) => {
+                return (
+                  <div key={el.id} className="text-white">
+                    {el.name}
+                  </div>
+                );
+              })}
+            </div>
           </div>
         )}
       </div>

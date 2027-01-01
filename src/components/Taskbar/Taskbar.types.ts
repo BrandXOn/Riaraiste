@@ -1,7 +1,6 @@
-export interface TaskbarTypes {
-  searchForGame: (value: string) => void;
-}
+import type { GameListItem } from "../../types/Game.types";
 
-export interface ListOfGamesType {
-  name: string;
+export interface TaskbarTypes {
+  listOfGames: GameListItem[];
+  searchForGame: (value: string) => void;
 }
