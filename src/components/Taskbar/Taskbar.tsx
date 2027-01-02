@@ -36,17 +36,20 @@ function Taskbar({ listOfGames, searchForGame }: TaskbarTypes) {
                   <a
                     href="https://example.com"
                     key={el.id}
-                    className="flex flex-row border-0 justify-between rounded-lg text-white items-center h-18 border-b-3 last:border-b-0 rounded-b-none last:rounded-b-lg border-zinc-700 bg-black focus:bg-zinc-700 outline-none"
+                    className="flex flex-row border-0 rounded-lg text-white items-center h-22 border-b-3 last:border-b-0 rounded-b-none last:rounded-b-lg border-zinc-700 bg-black focus:bg-zinc-700 focus:rounded-none outline-none"
                     tabIndex={0}
                   >
                     {coverArt && (
                       <img
-                        className="object-cover h-14 aspect-4/4 border border-red-400 ml-4"
+                        className="object-cover rounded-lg h-18 aspect-3/4 ml-4"
                         src={`https://images.igdb.com/igdb/image/upload/t_cover_small/${coverArt.image_id}.jpg`}
                       />
                     )}
-                    {el.name}
-                    <div>
+                    <div className="pl-4 grow text-[16px] font-semibold font-stretch-125%">
+                      {" "}
+                      {el.name}
+                    </div>
+                    <div className="pr-4 font-semibold text-zinc-400">
                       {el.first_release_date
                         ? new Date(
                             el.first_release_date * 1000,

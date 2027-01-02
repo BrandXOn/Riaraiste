@@ -20,6 +20,7 @@ function App() {
   useEffect(() => {
     async function callApi() {
       const url = `http://localhost:3000/?search=${debouncedName}`;
+      // This is a safety incase the server is down or isn't running.
       try {
         const response = await fetch(url);
         if (!response.ok) return;
